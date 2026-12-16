@@ -1,0 +1,13 @@
+<nav>
+  <a href="#" (click)="isHomeLoaded = true">Home</a>
+  <a href="#" (click)="isHomeLoaded = false">Products</a>
+</nav>
+
+<ng-template [ngIf]="isHomeLoaded">
+  Welcome to home page
+</ng-template>
+<ng-template [ngIf]="!isHomeLoaded">
+  <ul  *ngFor="let product of products()">
+    {{product.productID}} {{product.name}}
+  </ul>
+</ng-template>
